@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Security 2.0 </title>
+
+<style>
+*{box-sizing:border-box}
+
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#050505;
+    color:#eee;
+    font-family:Arial,sans-serif;
+}
+
+button,select{font:inherit}
+
+button{cursor:pointer}
+
+#fake{
+    position:fixed;
+    top:5px;
+    left:6px;
+    z-index:999999;
+    color:#444;
+    font:bold 9px monospace;
+}
+
+/* ================= GLOBAL ================= */
+
+.screen{
+    position:fixed;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#08090b;
+}
+
+.hidden{display:none!important}
+
+.panel{
+    width:min(600px,92%);
+}
+
+/* ================= INITIAL SECURITY ================= */
+
+#initialSecurity{
+    background:
+    radial-gradient(circle at 50% 20%,#151a20,#050505 65%);
+}
+
+.scanBox{
+    width:min(520px,92%);
+}
+
+.scanLogo{
+    width:68px;
+    height:68px;
+    margin:auto;
+    border:2px solid #666;
+    border-radius:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    background:#111;
+    box-shadow:0 0 35px #000;
+}
+
+.scanTitle{
+    margin-top:20px;
+    text-align:center;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.scanSub{
+    margin-top:7px;
+    text-align:center;
+    color:#666;
+    font:11px monospace;
+}
+
+.scanStatus{
+    margin-top:25px;
+    padding:12px;
+    background:#090909;
+    border:1px solid #292929;
+    color:#aaa;
+    font:11px monospace;
+}
+
+.scanBar{
+    height:7px;
+    margin-top:10px;
+    background:#202020;
+}
+
+.scanFill{
+    height:100%;
+    width:0%;
+    background:#4b80d8;
+    transition:.25s;
+}
+
+.scanPercent{
+    margin-top:6px;
+    text-align:right;
+    color:#777;
+    font:10px monospace;
+}
+
+.scanLog{
+    height:120px;
+    overflow:hidden;
+    margin-top:12px;
+    padding:9px;
+    background:#020202;
+    border:1px solid #222;
+    color:#666;
+    font:9px/1.6 monospace;
+}
+
+/* ================= DEVICE ================= */
+
+#deviceSelect{
+    display:none;
+}
+
+.title{
+    text-align:center;
+    font-size:25px;
+    font-weight:bold;
+}
+
+.sub{
+    text-align:center;
+    color:#777;
+    font-size:12px;
+    margin-top:8px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:9px;
+    margin-top:22px;
+}
+
+.choice{
+    min-height:82px;
+    border:1px solid #333;
+    border-radius:7px;
+    background:#151515;
+    color:#ddd;
+}
+
+.choice:hover{
+    background:#1d1d1d;
+    border-color:#555;
+}
+
+.choice:active{
+    transform:scale(.97);
+}
+
+.choice small{
+    display:block;
+    margin-top:6px;
+    color:#666;
+    font-size:9px;
+}
+
+/* ================= CONFIG ================= */
+
+#config{
+    display:none;
+}
+
+.configRow{
+    margin-top:18px;
+}
+
+.label{
+    color:#777;
+    font:10px monospace;
+    margin-bottom:7px;
+}
+
+select{
+    width:100%;
+    padding:12px;
+    border:1px solid #333;
+    border-radius:6px;
+    background:#151515;
+    color:#ddd;
+}
+
+.continue{
+    width:100%;
+    margin-top:24px;
+    padding:13px;
+    border:0;
+    border-radius:6px;
+    background:#315fae;
+    color:white;
+}
+
+/* ================= ANTIVIRUS ================= */
+
+#antivirus{
+    display:none;
+    background:#070707;
+}
+
+.avBox{
+    width:min(520px,92%);
+    padding:24px;
+    background:#111;
+    border:1px solid #383838;
+}
+
+.avHead{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.avIcon{
+    width:52px;
+    height:52px;
+    border:2px solid #777;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+}
+
+.avTitle{
+    font-weight:bold;
+}
+
+.avSmall{
+    margin-top:4px;
+    color:#666;
+    font:10px monospace;
+}
+
+.avStatus{
+    margin-top:22px;
+    color:#aaa;
+    font:11px monospace;
+}
+
+.avResult{
+    margin-top:15px;
+    padding:15px;
+    background:#080808;
+    border:1px solid #492f00;
+    color:#ffad00;
+    font:bold 12px monospace;
+}
+
+.avText{
+    margin-top:10px;
+    color:#777;
+    font:11px/1.6 monospace;
+}
+
+.download{
+    width:100%;
+    margin-top:18px;
+    padding:12px;
+    border:0;
+    background:#b87900;
+    color:white;
+    font-weight:bold;
+}
+
+/* ================= SITE ERROR ================= */
+
+#siteError{
+    display:none;
+    padding:25px;
+    background:#111;
+}
+
+.errorPanel{
+    width:min(650px,100%);
+}
+
+.errorIcon{
+    width:54px;
+    height:54px;
+    border:3px solid #777;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#aaa;
+    font-size:27px;
+}
+
+.errorTitle{
+    margin-top:20px;
+    font-size:27px;
+}
+
+.errorText{
+    margin-top:10px;
+    color:#888;
+    line-height:1.6;
+    font-size:13px;
+}
+
+.errorCode{
+    margin-top:12px;
+    color:#555;
+    font:10px monospace;
+}
+
+.errorButtons{
+    display:flex;
+    gap:10px;
+    margin-top:25px;
+}
+
+.errorButtons button{
+    padding:11px 22px;
+    border:1px solid #444;
+    background:#202020;
+    color:#ddd;
+}
+
+/* ================= SECURITY ================= */
+
+#security{
+    display:none;
+    padding:14px;
+    align-items:stretch;
+    justify-content:flex-start;
+    background:
+        radial-gradient(circle at 50% 0,#260000,#050505 60%);
+}
+
+.securityInner{
+    width:100%;
+}
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid #292929;
+    padding-bottom:9px;
+}
+
+.brand{
+    font:bold 11px monospace;
+}
+
+.state{
+    color:#ff3030;
+    font:bold 10px monospace;
+}
+
+.alert{
+    text-align:center;
+    color:#ff3030;
+    font-size:21px;
+    font-weight:bold;
+    margin-top:16px;
+}
+
+.metrics{
+    display:flex;
+    gap:6px;
+    margin-top:13px;
+}
+
+.metric{
+    flex:1;
+    padding:8px;
+    background:#101010;
+    border:1px solid #292929;
+}
+
+.metricName{
+    color:#666;
+    font:9px monospace;
+}
+
+.metricValue{
+    margin-top:4px;
+    font:bold 12px monospace;
+}
+
+.console{
+    height:170px;
+    overflow:hidden;
+    margin-top:12px;
+    padding:9px;
+    background:#020202;
+    border:1px solid #292929;
+    color:#777;
+    font:10px/1.55 monospace;
+}
+
+.err{color:#ff3333}
+.warn{color:#ffae00}
+.good{color:#65c47a}
+
+.timerLabel{
+    margin-top:9px;
+    text-align:center;
+    color:#555;
+    font:9px monospace;
+}
+
+.timer{
+    text-align:center;
+    color:#ff2222;
+    font:bold 38px monospace;
+}
+
+/* ================= INSTALLERS ================= */
+
+#installerLayer{
+    position:fixed;
+    inset:0;
+    z-index:5000;
+    pointer-events:none;
+}
+
+.installer{
+    position:absolute;
+    width:min(325px,calc(100vw - 10px));
+    background:#121212;
+    border:1px solid #444;
+    box-shadow:0 16px 50px #000;
+    pointer-events:auto;
+    animation:appear .2s ease;
+}
+
+@keyframes appear{
+    from{transform:scale(.85);opacity:0}
+    to{transform:scale(1);opacity:1}
+}
+
+.instHead{
+    height:37px;
+    padding:0 8px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:#1e1e1e;
+    border-bottom:1px solid #333;
+    cursor:move;
+    touch-action:none;
+}
+
+.instType{
+    color:#ff4141;
+    font:bold 10px monospace;
+}
+
+.instX{
+    width:25px;
+    height:25px;
+    border:0;
+    background:#292929;
+    color:#aaa;
+}
+
+.instBody{
+    padding:13px;
+    color:#bbb;
+    font:11px/1.5 monospace;
+}
+
+.instName{
+    color:white;
+    font-weight:bold;
+}
+
+.desc{
+    color:#777;
+}
+
+.effect{
+    margin-top:7px;
+    color:#ff8c00;
+    font-size:9px;
+}
+
+.progress{
+    height:6px;
+    background:#292929;
+    margin-top:10px;
+}
+
+.fill{
+    height:100%;
+    width:0;
+    background:#e63232;
+    transition:width:.1s linear;
+}
+
+.percent{
+    text-align:right;
+    margin-top:5px;
+    color:#e65b5b;
+    font:9px monospace;
+}
+
+/* ================= BLOCK ================= */
+
+#blocked{
+    display:none;
+    z-index:25000;
+    background:rgba(0,0,0,.78);
+}
+
+.blockBox{
+    width:min(350px,90%);
+    padding:22px;
+    background:#171717;
+    border:1px solid #555;
+    text-align:center;
+}
+
+.blockTitle{
+    color:#ff3838;
+    font-weight:bold;
+}
+
+.blockText{
+    margin-top:10px;
+    color:#999;
+    font:11px/1.6 monospace;
+}
+
+.blockBtn{
+    margin-top:17px;
+    padding:9px 25px;
+    background:#252525;
+    border:1px solid #444;
+    color:#ddd;
+}
+
+/* ================= EFFECT OVERLAY ================= */
+
+#effectLayer{
+    position:fixed;
+    inset:0;
+    z-index:12000;
+    pointer-events:none;
+}
+
+.effectMsg{
+    position:absolute;
+    right:10px;
+    bottom:10px;
+    padding:9px 12px;
+    background:#090909;
+    border:1px solid #555;
+    color:#ff5555;
+    font:bold 9px monospace;
+    animation:fadeMsg 2.4s forwards;
+}
+
+@keyframes fadeMsg{
+    0%{opacity:0;transform:translateY(10px)}
+    15%{opacity:1;transform:translateY(0)}
+    75%{opacity:1}
+    100%{opacity:0}
+}
+
+.glitch{
+    animation:glitch .15s linear 3;
+}
+
+@keyframes glitch{
+    0%{filter:none}
+    30%{filter:brightness(1.7)}
+    60%{filter:hue-rotate(30deg)}
+    100%{filter:none}
+}
+
+/* ================= ADS ================= */
+
+#adLayer{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:15000;
+    pointer-events:none;
+}
+
+.ad{
+    position:absolute;
+    width:min(310px,calc(100vw - 10px));
+    padding:12px;
+    background:white;
+    color:#222;
+    border:1px solid #aaa;
+    box-shadow:0 10px 35px #000;
+    pointer-events:auto;
+    animation:adIn .2s;
+}
+
+@keyframes adIn{
+    from{opacity:0;transform:scale(.8)}
+    to{opacity:1;transform:scale(1)}
+}
+
+.adTop{
+    display:flex;
+    justify-content:space-between;
+}
+
+.adCat{
+    color:#777;
+    font-size:8px;
+    font-weight:bold;
+}
+
+.adClose{
+    border:0;
+    background:none;
+    color:#666;
+    font-size:18px;
+}
+
+.adTitle{
+    margin-top:5px;
+    font-size:15px;
+    font-weight:bold;
+}
+
+.adText{
+    margin-top:7px;
+    color:#555;
+    font-size:11px;
+}
+
+.adPrice{
+    margin-top:7px;
+    color:#d93025;
+    font-weight:bold;
+}
+
+.adBtn{
+    margin-top:9px;
+    padding:7px 14px;
+    border:0;
+    background:#2868c7;
+    color:white;
+    font-size:10px;
+}
+
+.offer{
+    display:none;
+    margin-top:10px;
+    padding:8px;
+    background:#eee;
+    border-top:1px solid #ccc;
+    font-size:10px;
+}
+
+/* ================= FINAL ================= */
+
+#final{
+    display:none;
+    z-index:40000;
+    background:#080000;
+}
+
+.finalBox{
+    width:min(520px,92%);
+    text-align:center;
+}
+
+.finalTitle{
+    color:#ff2222;
+    font-size:25px;
+    font-weight:900;
+}
+
+.finalSub{
+    color:#777;
+    margin-top:8px;
+    font:10px monospace;
+}
+
+.finalCode{
+    margin-top:18px;
+    padding:14px;
+    background:#020202;
+    border:1px solid #500;
+    color:#ff5555;
+    text-align:left;
+    font:10px/1.7 monospace;
+}
+
+/* ================= PC CRASH ================= */
+
+#pcCrash{
+    display:none;
+    z-index:50000;
+    background:#0875d1;
+    align-items:flex-start;
+    justify-content:center;
+    padding:35px;
+}
+
+.bsod{
+    width:min(650px,100%);
+}
+
+.bsodFace{
+    font-size:70px;
+}
+
+.bsodTitle{
+    font-size:26px;
+    margin-top:20px;
+}
+
+.bsodText{
+    margin-top:14px;
+    font-size:13px;
+    line-height:1.7;
+}
+
+.bsodCode{
+    margin-top:25px;
+    font:10px monospace;
+}
+
+/* ================= MOBILE CRASH ================= */
+
+#phoneCrash{
+    display:none;
+    z-index:50000;
+    background:#090a0c;
+    text-align:center;
+    padding:25px;
+}
+
+.phoneBox{
+    width:min(390px,100%);
+}
+
+.phoneIcon{
+    width:62px;
+    height:62px;
+    margin:auto;
+    border:3px solid #aaa;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+}
+
+.phoneTitle{
+    margin-top:22px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.phoneText{
+    margin-top:11px;
+    color:#888;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.phoneStatus{
+    margin-top:24px;
+    color:#555;
+    font:10px monospace;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:520px){
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .alert{
+        font-size:17px;
+    }
+
+    .timer{
+        font-size:31px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="fake">SIMULATION</div>
+
+<!-- ================= INITIAL SECURITY ================= -->
+
+<section id="initialSecurity" class="screen">
+
+<div class="scanBox">
+
+<div class="scanLogo">✓</div>
+
+<div class="scanTitle">
+Nova Security
+</div>
+
+<div class="scanSub">
+INITIAL ENVIRONMENT SECURITY CHECK
+</div>
+
+<div class="scanStatus" id="scanStatus">
+Initializing security engine...
+</div>
+
+<div class="scanBar">
+<div class="scanFill" id="scanFill"></div>
+</div>
+
+<div class="scanPercent" id="scanPercent">
+0%
+</div>
+
+<div class="scanLog" id="scanLog"></div>
+
+</div>
+
+</section>
+
+
+<!-- ================= DEVICE ================= -->
+
+<section id="deviceSelect" class="screen">
+
+<div class="panel">
+
+<div class="title">
+Choose Environment
+</div>
+
+<div class="sub">
+Select the simulated device
+</div>
+
+<div class="grid">
+
+<button class="choice" data-device="desktop">
+🖥️<br>Desktop
+<small>Stationary system</small>
+</button>
+
+<button class="choice" data-device="laptop">
+💻<br>Laptop
+<small>Portable system</small>
+</button>
+
+<button class="choice" data-device="gaming">
+🎮<br>Gaming PC
+<small>Performance system</small>
+</button>
+
+<button class="choice" data-device="android">
+📱<br>Android
+<small>Mobile environment</small>
+</button>
+
+<button class="choice" data-device="iphone">
+📲<br>iPhone
+<small>Mobile environment</small>
+</button>
+
+<button class="choice" data-device="tablet">
+📟<br>Tablet
+<small>Touch environment</small>
+</button>
+
+<button class="choice" data-device="server">
+🗄️<br>Server
+<small>Network system</small>
+</button>
+
+<button class="choice" data-device="console">
+🎮<br>Console
+<small>Game system</small>
+</button>
+
+<button class="choice" data-device="custom">
+⚙️<br>Custom
+<small>Experimental</small>
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CONFIG ================= -->
+
+<section id="config" class="screen">
+
+<div class="panel">
+
+<div class="title">
+Environment Setup
+</div>
+
+<div class="sub">
+Configure the simulated software environment
+</div>
+
+<div class="configRow">
+
+<div class="label">
+OPERATING SYSTEM
+</div>
+
+<select id="os"></select>
+
+</div>
+
+<div class="configRow">
+
+<div class="label">
+BROWSER
+</div>
+
+<select id="browser"></select>
+
+</div>
+
+<button class="continue" id="continueBtn">
+START SECURITY CHECK
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= ANTIVIRUS ================= -->
+
+<section id="antivirus" class="screen">
+
+<div class="avBox">
+
+<div class="avHead">
+
+<div class="avIcon">
+!
+</div>
+
+<div>
+
+<div class="avTitle">
+Security Protection
+</div>
+
+<div class="avSmall">
+NOVA SECURITY DIAGNOSTIC
+</div>
+
+</div>
+
+</div>
+
+<div class="avStatus" id="avStatus">
+Analyzing protection environment...
+</div>
+
+<div class="avResult">
+⚠ ANTIVIRUS PROTECTION IS WEAK
+</div>
+
+<div class="avText">
+The current security environment does not
+provide sufficient protection against active
+threats. A security component is recommended
+for the simulated environment.
+</div>
+
+<button class="download" id="downloadSecurity">
+DOWNLOAD SECURITY COMPONENT
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= SITE ERROR ================= -->
+
+<section id="siteError" class="screen">
+
+<div class="errorPanel">
+
+<div class="errorIcon">
+!
+</div>
+
+<div class="errorTitle">
+This site can't be reached
+</div>
+
+<div class="errorText">
+The connection was interrupted while
+loading the security component.
+</div>
+
+<div class="errorCode">
+ERR_CONNECTION_SECURITY_INTERRUPTED
+</div>
+
+<div class="errorButtons">
+
+<button id="backBtn">
+BACK
+</button>
+
+<button id="reloadBtn">
+RELOAD
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SECURITY ================= -->
+
+<section id="security">
+
+<div class="securityInner">
+
+<div class="header">
+
+<div class="brand">
+NOVA SECURITY CONSOLE
+</div>
+
+<div class="state">
+CRITICAL
+</div>
+
+</div>
+
+<div class="alert">
+⚠ SECURITY RESPONSE ACTIVE ⚠
+</div>
+
+<div class="metrics">
+
+<div class="metric">
+<div class="metricName">CPU</div>
+<div class="metricValue" id="cpu">23%</div>
+</div>
+
+<div class="metric">
+<div class="metricName">MEMORY</div>
+<div class="metricValue" id="memory">41%</div>
+</div>
+
+<div class="metric">
+<div class="metricName">NETWORK</div>
+<div class="metricValue" id="network">12 KB/s</div>
+</div>
+
+</div>
+
+<div class="console" id="console"></div>
+
+<div class="timerLabel">
+SYSTEM RESPONSE TIME
+</div>
+
+<div class="timer" id="timer">
+01:00
+</div>
+
+</div>
+
+</section>
+
+
+<div id="installerLayer"></div>
+
+<div id="effectLayer"></div>
+
+
+<!-- ================= BLOCK ================= -->
+
+<section id="blocked" class="screen">
+
+<div class="blockBox">
+
+<div class="blockTitle">
+⚠ ACTION BLOCKED
+</div>
+
+<div class="blockText">
+This installation window is currently active.
+Closing it is unavailable until completion.
+</div>
+
+<button class="blockBtn" id="blockBtn">
+CLOSE
+</button>
+
+</div>
+
+</section>
+
+
+<!-- ================= ADS ================= -->
+
+<div id="adLayer"></div>
+
+
+<!-- ================= FINAL ================= -->
+
+<section id="final" class="screen">
+
+<div class="finalBox">
+
+<div class="finalTitle">
+SYSTEM RESPONSE COMPLETE
+</div>
+
+<div class="finalSub">
+FINAL DIAGNOSTIC STATE
+</div>
+
+<div class="finalCode">
+SYSTEM_STATUS: CRITICAL<br>
+SECURITY_ENGINE: UNSTABLE<br>
+PROCESS_STATE: FAILED<br>
+MALWARE_ACTIVITY: HIGH<br>
+RECOVERY: REQUIRED
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= PC CRASH ================= -->
+
+<section id="pcCrash" class="screen">
+
+<div class="bsod">
+
+<div class="bsodFace">
+:(
+</div>
+
+<div class="bsodTitle">
+A critical system error occurred.
+</div>
+
+<div class="bsodText">
+The system encountered an unexpected
+condition and is preparing a recovery
+environment.
+</div>
+
+<div class="bsodCode">
+STOP CODE:
+NOVA_SECURITY_FAILURE<br>
+ERROR ID:
+0x0000F4A2
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= MOBILE CRASH ================= -->
+
+<section id="phoneCrash" class="screen">
+
+<div class="phoneBox">
+
+<div class="phoneIcon">
+!
+</div>
+
+<div class="phoneTitle">
+System interface stopped responding
+</div>
+
+<div class="phoneText">
+The simulated system interface is no longer
+responding to the current environment.
+</div>
+
+<div class="phoneStatus">
+PREPARING SYSTEM RECOVERY...
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let selectedDevice=null;
+let selectedOS="";
+let selectedBrowser="";
+
+let malwareCount=0;
+let adStarted=false;
+let finished=false;
+
+let cpuValue=23;
+let memoryValue=41;
+let networkValue=12;
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const initialSecurity=document.getElementById("initialSecurity");
+const deviceSelect=document.getElementById("deviceSelect");
+const config=document.getElementById("config");
+const antivirus=document.getElementById("antivirus");
+const siteError=document.getElementById("siteError");
+const security=document.getElementById("security");
+const installerLayer=document.getElementById("installerLayer");
+const blocked=document.getElementById("blocked");
+const adLayer=document.getElementById("adLayer");
+const final=document.getElementById("final");
+const pcCrash=document.getElementById("pcCrash");
+const phoneCrash=document.getElementById("phoneCrash");
+const effectLayer=document.getElementById("effectLayer");
+
+
+/* =========================================================
+   INITIAL SECURITY
+========================================================= */
+
+const scanLines=[
+"Initializing Nova Security Engine...",
+"Checking browser environment...",
+"Checking protected processes...",
+"Checking network interface...",
+"Checking system memory...",
+"Checking local storage...",
+"Verifying security modules...",
+"Analyzing environment integrity...",
+"Checking protection status...",
+"Preparing environment selection..."
+];
+
+let scanProgress=0;
+let scanIndex=0;
+
+const scanInterval=setInterval(()=>{
+
+scanProgress+=Math.random()*4+1;
+
+if(scanProgress>100)
+scanProgress=100;
+
+document.getElementById("scanFill").style.width=
+scanProgress+"%";
+
+document.getElementById("scanPercent").textContent=
+Math.floor(scanProgress)+"%";
+
+if(scanIndex<scanLines.length){
+
+const line=document.createElement("div");
+
+line.textContent=
+"[SCAN] "+scanLines[scanIndex++];
+
+document.getElementById("scanLog").appendChild(line);
+
+document.getElementById("scanStatus").textContent=
+scanLines[scanIndex-1];
+
+}
+
+if(scanProgress>=100){
+
+clearInterval(scanInterval);
+
+document.getElementById("scanStatus").textContent=
+"Initial check complete.";
+
+setTimeout(()=>{
+
+initialSecurity.style.display="none";
+deviceSelect.style.display="flex";
+
+},900);
+
+}
+
+},350);
+
+
+/* =========================================================
+   DEVICE DATABASE
+========================================================= */
+
+const environments={
+
+desktop:{
+os:[
+"Windows 11",
+"Windows 10",
+"Windows 8.1",
+"Windows 7",
+"Windows Vista",
+"Windows XP",
+"Ubuntu",
+"Linux Mint",
+"Debian",
+"Fedora",
+"Arch Linux",
+"Manjaro",
+"openSUSE",
+"macOS Sequoia",
+"macOS Sonoma",
+"macOS Ventura",
+"Custom Desktop OS"
+],
+browser:[
+"Google Chrome",
+"Mozilla Firefox",
+"Microsoft Edge",
+"Opera",
+"Brave",
+"Vivaldi",
+"Chromium",
+"Nova Browser"
+]
+},
+
+laptop:{
+os:[
+"Windows 11",
+"Windows 10",
+"Windows 7",
+"Ubuntu",
+"Linux Mint",
+"Debian",
+"Fedora",
+"Arch Linux",
+"Manjaro",
+"ChromeOS",
+"macOS",
+"Elementary OS",
+"Zorin OS",
+"Custom Laptop OS"
+],
+browser:[
+"Google Chrome",
+"Mozilla Firefox",
+"Microsoft Edge",
+"Opera",
+"Brave",
+"Vivaldi"
+]
+},
+
+gaming:{
+os:[
+"Windows 11 Gaming",
+"Windows 10 Gaming",
+"SteamOS",
+"Bazzite",
+"Ubuntu",
+"Arch Linux",
+"ChimeraOS",
+"Windows XP Gaming",
+"Custom Gaming OS"
+],
+browser:[
+"Google Chrome",
+"Microsoft Edge",
+"Mozilla Firefox",
+"Brave",
+"Opera GX",
+"Steam Browser"
+]
+},
+
+android:{
+os:[
+"Android 15",
+"Android 14",
+"Android 13",
+"Android 12",
+"Android 11",
+"Android 10",
+"Android 9",
+"Android 8",
+"Android 7",
+"Android 6",
+"Android 5",
+"Android 4.4",
+"One UI",
+"MIUI",
+"HyperOS",
+"XOS",
+"ColorOS",
+"Funtouch OS",
+"Nothing OS",
+"Pixel UI",
+"Custom Android ROM"
+],
+browser:[
+"Google Chrome",
+"Firefox Android",
+"Microsoft Edge",
+"Opera",
+"Brave",
+"Samsung Internet",
+"Kiwi Browser",
+"Via Browser"
+]
+},
+
+iphone:{
+os:[
+"iOS 18",
+"iOS 17",
+"iOS 16",
+"iOS 15",
+"iOS 14",
+"iOS 13",
+"iOS 12",
+"iOS 11",
+"iOS 10",
+"iOS 9",
+"iOS 8",
+"iOS 7",
+"iOS 6",
+"Custom iOS Simulation"
+],
+browser:[
+"Safari",
+"Google Chrome",
+"Firefox",
+"Microsoft Edge",
+"Opera",
+"Brave"
+]
+},
+
+tablet:{
+os:[
+"Android 15 Tablet",
+"Android 14 Tablet",
+"Android 13 Tablet",
+"Android 12 Tablet",
+"Android 11 Tablet",
+"iPadOS 18",
+"iPadOS 17",
+"iPadOS 16",
+"iPadOS 15",
+"Windows 11 Tablet",
+"ChromeOS",
+"Linux Tablet",
+"Custom Tablet OS"
+],
+browser:[
+"Safari",
+"Google Chrome",
+"Firefox",
+"Microsoft Edge",
+"Samsung Internet",
+"Brave"
+]
+},
+
+server:{
+os:[
+"Windows Server 2025",
+"Windows Server 2022",
+"Windows Server 2019",
+"Windows Server 2016",
+"Ubuntu Server",
+"Debian Server",
+"Fedora Server",
+"Rocky Linux",
+"AlmaLinux",
+"CentOS",
+"Arch Server",
+"FreeBSD",
+"OpenBSD",
+"Custom Server OS"
+],
+browser:[
+"Google Chrome",
+"Mozilla Firefox",
+"Microsoft Edge",
+"Chromium",
+"Text Browser",
+"Server Web Console"
+]
+},
+
+console:{
+os:[
+"PlayStation System",
+"Xbox System",
+"Nintendo System",
+"SteamOS",
+"Console Linux",
+"Custom Console OS"
+],
+browser:[
+"Console Browser",
+"Chromium",
+"System WebView",
+"Custom Browser"
+]
+},
+
+custom:{
+os:[
+"Nova Desktop OS",
+"Nova Mobile OS",
+"Orbit Linux",
+"Pulse OS",
+"Vector OS",
+"Quantum OS",
+"HyperNova OS",
+"Void OS",
+"Custom Experimental OS"
+],
+browser:[
+"Nova Browser",
+"Orbit Browser",
+"Vector Web",
+"Pulse Browser",
+"Chromium",
+"Custom Browser"
+]
+}
+
+};
+
+
+/* =========================================================
+   DEVICE SELECTION
+========================================================= */
+
+document.querySelectorAll(".choice").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+selectedDevice=btn.dataset.device;
+
+loadEnvironment(selectedDevice);
+
+deviceSelect.style.display="none";
+config.style.display="flex";
+
+});
+
+});
+
+
+function loadEnvironment(type){
+
+const data=environments[type];
+
+const os=document.getElementById("os");
+const browser=document.getElementById("browser");
+
+os.innerHTML="";
+browser.innerHTML="";
+
+data.os.forEach(item=>{
+
+const option=document.createElement("option");
+
+option.textContent=item;
+
+os.appendChild(option);
+
+});
+
+data.browser.forEach(item=>{
+
+const option=document.createElement("option");
+
+option.textContent=item;
+
+browser.appendChild(option);
+
+});
+
+}
+
+
+/* =========================================================
+   CONFIG
+========================================================= */
+
+document.getElementById("continueBtn")
+.addEventListener("click",()=>{
+
+selectedOS=document.getElementById("os").value;
+selectedBrowser=document.getElementById("browser").value;
+
+config.style.display="none";
+
+startAntivirus();
+
+});
+
+
+/* =========================================================
+   ANTIVIRUS
+========================================================= */
+
+function startAntivirus(){
+
+antivirus.style.display="flex";
+
+const status=document.getElementById("avStatus");
+
+const steps=[
+"Loading protection modules...",
+"Checking antivirus engine...",
+"Checking threat definitions...",
+"Checking realtime protection...",
+"Testing response engine...",
+"Analyzing protection strength..."
+];
+
+let i=0;
+
+const interval=setInterval(()=>{
+
+status.textContent=steps[i++];
+
+if(i>=steps.length){
+
+clearInterval(interval);
+
+status.textContent=
+"Protection analysis complete.";
+
+}
+
+},700);
+
+}
+
+
+/* =========================================================
+   DOWNLOAD -> SITE ERROR
+========================================================= */
+
+document.getElementById("downloadSecurity")
+.addEventListener("click",()=>{
+
+antivirus.style.display="none";
+
+setTimeout(()=>{
+
+siteError.style.display="flex";
+
+},900);
+
+});
+
+
+/* =========================================================
+   SITE ERROR
+========================================================= */
+
+document.getElementById("backBtn")
+.addEventListener("click",()=>{
+
+siteError.style.display="none";
+config.style.display="flex";
+
+});
+
+
+document.getElementById("reloadBtn")
+.addEventListener("click",()=>{
+
+siteError.style.display="none";
+
+setTimeout(startSecurity,800);
+
+});
+
+
+/* =========================================================
+   SECURITY START
+========================================================= */
+
+function startSecurity(){
+
+security.style.display="block";
+
+startConsole();
+startMetrics();
+startTimer();
+
+setTimeout(()=>{
+startInstallerStorm();
+},2500);
+
+}
+
+
+/* =========================================================
+   CONSOLE
+========================================================= */
+
+const logs=[
+
+"[BOOT] Security engine initialized.",
+"[SYS] Checking protected processes...",
+"[SYS] Verifying environment...",
+"[SYS] Browser isolation enabled.",
+"[NET] External connection detected.",
+"[SYS] Starting isolation service...",
+"[WARN] Unexpected response detected.",
+"[ERR] Isolation request failed.",
+"[SYS] Creating recovery session...",
+"[WARN] Multiple processes detected.",
+"[NET] Connection state changed.",
+"[ERR] Security response interrupted.",
+"[SYS] Attempting secondary scan...",
+"[WARN] Unauthorized process behavior.",
+"[ERR] Protection module unstable.",
+"[SYS] Emergency response activated."
+
+];
+
+
+function startConsole(){
+
+let i=0;
+
+const interval=setInterval(()=>{
+
+if(finished){
+
+clearInterval(interval);
+return;
+
+}
+
+const text=logs[i++%logs.length];
+
+const span=document.createElement("span");
+
+if(text.includes("[ERR]"))
+span.className="err";
+
+else if(text.includes("[WARN]"))
+span.className="warn";
+
+else
+span.className="good";
+
+span.textContent=text;
+
+document.getElementById("console")
+.appendChild(span);
+
+document.getElementById("console")
+.appendChild(document.createElement("br"));
+
+while(
+document.getElementById("console").childNodes.length>25
+){
+
+document.getElementById("console").removeChild(
+document.getElementById("console").firstChild
+);
+
+}
+
+},700);
+
+}
+
+
+/* =========================================================
+   METRICS
+========================================================= */
+
+function startMetrics(){
+
+const interval=setInterval(()=>{
+
+if(finished){
+
+clearInterval(interval);
+return;
+
+}
+
+cpuValue+=Math.random()*14-4;
+memoryValue+=Math.random()*10-2;
+networkValue+=Math.random()*150-20;
+
+cpuValue=Math.max(15,Math.min(99,cpuValue));
+memoryValue=Math.max(30,Math.min(99,memoryValue));
+networkValue=Math.max(5,Math.min(9999,networkValue));
+
+document.getElementById("cpu").textContent=
+Math.floor(cpuValue)+"%";
+
+document.getElementById("memory").textContent=
+Math.floor(memoryValue)+"%";
+
+document.getElementById("network").textContent=
+Math.floor(networkValue)+" KB/s";
+
+},550);
+
+}
+
+
+/* =========================================================
+   TIMER
+========================================================= */
+
+function startTimer(){
+
+let sec=60;
+
+const interval=setInterval(()=>{
+
+if(finished){
+
+clearInterval(interval);
+return;
+
+}
+
+sec--;
+
+if(sec<0)
+sec=60;
+
+document.getElementById("timer").textContent=
+"00:"+String(sec).padStart(2,"0");
+
+},1000);
+
+}
+
+
+/* =========================================================
+   MALWARE DATABASE
+========================================================= */
+
+const malware=[
+
+{
+type:"ADWARE",
+name:"AdInject.Core",
+desc:"Advertising injection service",
+effect:"Generating intrusive advertisements",
+kind:"ad"
+},
+
+{
+type:"SPYWARE",
+name:"TraceWatch.X",
+desc:"Monitoring service",
+effect:"Monitoring activity detected",
+kind:"spy"
+},
+
+{
+type:"TROJAN",
+name:"SystemTrojan.X",
+desc:"System modification service",
+effect:"Unexpected system configuration change",
+kind:"trojan"
+},
+
+{
+type:"BACKDOOR",
+name:"RemoteGate",
+desc:"Remote access service",
+effect:"Unauthorized remote channel detected",
+kind:"network"
+},
+
+{
+type:"KEYLOGGER",
+name:"InputTrace",
+desc:"Input monitoring service",
+effect:"Input monitoring simulation active",
+kind:"key"
+},
+
+{
+type:"WORM",
+name:"NetPropagate",
+desc:"Propagation service",
+effect:"Threat replication detected",
+kind:"worm"
+},
+
+{
+type:"DOWNLOADER",
+name:"PayloadFetch",
+desc:"Payload retrieval service",
+effect:"Additional simulated payload requested",
+kind:"download"
+},
+
+{
+type:"ROOTKIT",
+name:"KernelShade",
+desc:"Persistence service",
+effect:"Deep system persistence detected",
+kind:"rootkit"
+},
+
+{
+type:"BOTNET",
+name:"NodeControl",
+desc:"Network node service",
+effect:"Network activity increased",
+kind:"botnet"
+},
+
+{
+type:"CRYPTOMINER",
+name:"HashWorker",
+desc:"Resource processing service",
+effect:"CPU resource usage increased",
+kind:"cpu"
+},
+
+{
+type:"RANSOMWARE",
+name:"RansomCore.X",
+desc:"File protection simulation",
+effect:"File access simulation interrupted",
+kind:"final"
+}
+
+];
+
+
+/* =========================================================
+   INSTALLER STORM
+========================================================= */
+
+function burst(amount){
+
+for(let i=0;i<amount;i++){
+
+setTimeout(
+createInstaller,
+Math.random()*1600
+);
+
+}
+
+}
+
+
+function startInstallerStorm(){
+
+burst(3);
+
+setTimeout(()=>burst(4),1800);
+
+setTimeout(()=>burst(6),4000);
+
+setTimeout(()=>burst(8),7000);
+
+setInterval(()=>{
+
+if(!finished){
+
+burst(
+3+
+Math.floor(Math.random()*5)
+);
+
+}
+
+},5000);
+
+}
+
+
+/* =========================================================
+   CREATE INSTALLER
+========================================================= */
+
+function createInstaller(){
+
+if(finished)return;
+
+const item=
+malware[
+Math.floor(Math.random()*malware.length)
+];
+
+const win=document.createElement("div");
+
+win.className="installer";
+
+win.style.left=
+Math.random()*
+Math.max(5,innerWidth-330)+"px";
+
+win.style.top=
+Math.random()*
+Math.max(5,innerHeight-240)+"px";
+
+win.innerHTML=`
+
+<div class="instHead">
+
+<div class="instType">
+⚠ ${item.type}
+</div>
+
+<button class="instX">
+×
+</button>
+
+</div>
+
+<div class="instBody">
+
+<div class="instName">
+${item.name}
+</div>
+
+<div class="desc">
+${item.desc}
+</div>
+
+<div class="effect">
+EFFECT: ${item.effect}
+</div>
+
+<br>
+
+Installing ${item.name}...
+
+<div class="progress">
+<div class="fill"></div>
+</div>
+
+<div class="percent">
+INSTALLING 0%
+</div>
+
+</div>
+
+`;
+
+installerLayer.appendChild(win);
+
+malwareCount++;
+
+applyEffect(item);
+
+
+/* CLOSE */
+
+win.querySelector(".instX")
+.addEventListener("click",()=>{
+
+blocked.style.display="flex";
+
+});
+
+
+/* DRAG */
+
+drag(win);
+
+
+/* INSTALLATION */
+
+const fill=win.querySelector(".fill");
+const percent=win.querySelector(".percent");
+
+let progress=0;
+
+/*
+Slower installation so it doesn't instantly disappear.
+Each window gets a different speed.
+*/
+
+const speed=
+0.45+
+Math.random()*0.9;
+
+const install=setInterval(()=>{
+
+if(finished){
+
+clearInterval(install);
+return;
+
+}
+
+progress+=speed;
+
+if(progress>=100){
+
+progress=100;
+
+clearInterval(install);
+
+percent.textContent="INSTALLING 100%";
+
+setTimeout(()=>{
+
+win.remove();
+
+if(item.kind==="ad")
+startAds();
+
+if(item.kind==="final")
+finish();
+
+},1000);
+
+}
+
+fill.style.width=progress+"%";
+
+percent.textContent=
+"INSTALLING "+
+Math.floor(progress)+"%";
+
+},150);
+
+}
+
+
+/* =========================================================
+   MALWARE EFFECTS
+========================================================= */
+
+function applyEffect(item){
+
+showEffect(
+item.type+
+" DETECTED — "+
+item.effect
+);
+
+switch(item.kind){
+
+case"spy":
+
+memoryValue+=7;
+glitch();
+
+break;
+
+case"trojan":
+
+cpuValue+=8;
+glitch();
+
+break;
+
+case"network":
+
+networkValue+=500;
+
+break;
+
+case"key":
+
+showEffect("INPUT MONITORING ACTIVE");
+
+break;
+
+case"worm":
+
+networkValue+=700;
+
+setTimeout(()=>{
+burst(1);
+},800);
+
+break;
+
+case"download":
+
+showEffect("SECONDARY PAYLOAD REQUESTED");
+
+break;
+
+case"rootkit":
+
+showEffect("DEEP PERSISTENCE SIMULATION");
+
+break;
+
+case"botnet":
+
+networkValue+=1000;
+
+break;
+
+case"cpu":
+
+cpuValue+=25;
+glitch();
+
+break;
+
+case"final":
+
+cpuValue=99;
+memoryValue=99;
+networkValue=9999;
+glitch();
+
+break;
+
+}
+
+}
+
+
+/* =========================================================
+   EFFECT MESSAGE
+========================================================= */
+
+function showEffect(text){
+
+const msg=document.createElement("div");
+
+msg.className="effectMsg";
+
+msg.textContent="⚠ "+text;
+
+msg.style.left=
+Math.random()*Math.max(10,innerWidth-300)+"px";
+
+msg.style.top=
+Math.random()*Math.max(10,innerHeight-80)+"px";
+
+effectLayer.appendChild(msg);
+
+setTimeout(()=>{
+msg.remove();
+},2500);
+
+}
+
+
+function glitch(){
+
+document.body.classList.add("glitch");
+
+setTimeout(()=>{
+document.body.classList.remove("glitch");
+},500);
+
+}
+
+
+/* =========================================================
+   DRAG
+========================================================= */
+
+function drag(el){
+
+const head=el.querySelector(".instHead");
+
+let active=false;
+let ox=0;
+let oy=0;
+
+function point(e){
+
+return e.touches
+?e.touches[0]
+:e;
+
+}
+
+function down(e){
+
+const p=point(e);
+const r=el.getBoundingClientRect();
+
+ox=p.clientX-r.left;
+oy=p.clientY-r.top;
+
+active=true;
+
+e.preventDefault();
+
+}
+
+function move(e){
+
+if(!active)return;
+
+const p=point(e);
+
+let x=p.clientX-ox;
+let y=p.clientY-oy;
+
+x=Math.max(
+0,
+Math.min(
+innerWidth-el.offsetWidth,
+x
+)
+);
+
+y=Math.max(
+0,
+Math.min(
+innerHeight-el.offsetHeight,
+y
+)
+);
+
+el.style.left=x+"px";
+el.style.top=y+"px";
+
+e.preventDefault();
+
+}
+
+function up(){
+
+active=false;
+
+}
+
+head.addEventListener(
+"mousedown",
+down
+);
+
+document.addEventListener(
+"mousemove",
+move
+);
+
+document.addEventListener(
+"mouseup",
+up
+);
+
+head.addEventListener(
+"touchstart",
+down,
+{passive:false}
+);
+
+document.addEventListener(
+"touchmove",
+move,
+{passive:false}
+);
+
+document.addEventListener(
+"touchend",
+up
+);
+
+}
+
+
+/* =========================================================
+   BLOCK
+========================================================= */
+
+document.getElementById("blockBtn")
+.addEventListener("click",()=>{
+
+blocked.style.display="none";
+
+});
+
+
+/* =========================================================
+   ADS
+========================================================= */
+
+const ads=[
+
+["SECURITY","SecureShield","Advanced digital protection.","$19.99",
+"Premium realtime protection package."],
+
+["SOFTWARE","DriverMaster","Update your system drivers.","Free",
+"Automatic driver analysis and update."],
+
+["SOFTWARE","CleanCore","Optimize your storage.","Free scan",
+"Analyze unnecessary temporary files."],
+
+["FOOD","Burger Factory","Double cheese combo.","$7.99",
+"Double burger, fries and drink."],
+
+["FOOD","Pizza Planet","Fresh pizza delivered.","$14",
+"Large pizza with two toppings."],
+
+["FOOD","Noodle Box","Hot noodles and toppings.","$5.99",
+"Hot noodles with customizable toppings."],
+
+["FURNITURE","DreamRest","Premium mattress collection.","From $299",
+"Premium sleep collection."],
+
+["FURNITURE","CozyHome","Modern sofas.","40% OFF",
+"Modern furniture collection."],
+
+["GAME","Shadow Arena","Competitive multiplayer.","Play free",
+"Fast competitive multiplayer battles."],
+
+["GAME","Pixel Racer","Build and race.","New season",
+"Build vehicles and compete."],
+
+["ELECTRONICS","MobileNest","Phones and accessories.","From $149",
+"Phones, cases and accessories."],
+
+["ELECTRONICS","SoundWave","Wireless headphones.","From $39",
+"Wireless audio collection."],
+
+["SHOPPING","MegaMart","Thousands of products.","Flash sale",
+"Limited time shopping offers."],
+
+["SHOPPING","QuickShip","Fast delivery.","Free shipping",
+"Fast simulated delivery service."],
+
+["FASHION","UrbanStep","Sneakers and streetwear.","New collection",
+"Streetwear and footwear collection."],
+
+["TRAVEL","TravelGo","Cheap flights.","From $49",
+"Travel deals and flight offers."],
+
+["AUTO","DriveNow","Find your next vehicle.","Browse now",
+"Browse simulated vehicle offers."],
+
+["STREAMING","ViewMax","Movies and shows.","New releases",
+"Entertainment subscription."],
+
+["HOME","HomeBright","Smart lighting.","From $12",
+"Smart home lighting products."],
+
+["SPORT","FitTrack","Activity tracking.","From $49",
+"Activity tracking devices."]
+];
+
+
+function startAds(){
+
+adLayer.style.display="block";
+
+if(adStarted)return;
+
+adStarted=true;
+
+for(let i=0;i<12;i++){
+
+setTimeout(createAd,i*300);
+
+}
+
+setInterval(()=>{
+
+if(!finished)
+createAd();
+
+},1000);
+
+}
+
+
+function createAd(){
+
+const item=
+ads[Math.floor(Math.random()*ads.length)];
+
+const ad=document.createElement("div");
+
+ad.className="ad";
+
+ad.style.left=
+Math.random()*
+Math.max(5,innerWidth-315)+"px";
+
+ad.style.top=
+Math.random()*
+Math.max(5,innerHeight-220)+"px";
+
+ad.innerHTML=`
+
+<div class="adTop">
+
+<div class="adCat">
+${item[0]}
+</div>
+
+<button class="adClose">
+×
+</button>
+
+</div>
+
+<div class="adTitle">
+${item[1]}
+</div>
+
+<div class="adText">
+${item[2]}
+</div>
+
+<div class="adPrice">
+${item[3]}
+</div>
+
+<button class="adBtn">
+VIEW OFFER
+</button>
+
+<div class="offer">
+${item[4]}
+<br><br>
+OFFER ID:
+${Math.random().toString(36).slice(2,8).toUpperCase()}
+</div>
+
+`;
+
+ad.querySelector(".adClose")
+.addEventListener("click",()=>{
+ad.remove();
+});
+
+ad.querySelector(".adBtn")
+.addEventListener("click",()=>{
+
+const offer=ad.querySelector(".offer");
+
+offer.style.display=
+offer.style.display==="block"
+?"none"
+:"block";
+
+});
+
+adLayer.appendChild(ad);
+
+while(adLayer.children.length>35){
+
+adLayer.firstElementChild.remove();
+
+}
+
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+function finish(){
+
+if(finished)return;
+
+finished=true;
+
+security.style.display="none";
+
+final.style.display="flex";
+
+setTimeout(()=>{
+
+final.style.display="none";
+
+if(
+selectedDevice==="android" ||
+selectedDevice==="iphone" ||
+selectedDevice==="tablet"
+){
+
+phoneCrash.style.display="flex";
+
+}else{
+
+pcCrash.style.display="flex";
+
+}
+
+},3500);
+
+}
+
+</script>
+
+</body>
+</html>
